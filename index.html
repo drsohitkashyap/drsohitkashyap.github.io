@@ -1,231 +1,1201 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sohit Kashyap — Cancer Genomics & Bioinformatics</title>
+  <title>Sohit Kashyap — Cancer Genomics &amp; Precision Oncology</title>
+  <meta name="description" content="Editorial academic portfolio of Sohit Kashyap, Ph.D. Scholar & Project Associate-I in Cancer Genomics, Multi-Omics Bioinformatics, and Translational Oncology at Central University of Punjab, Bathinda." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            midnight: '#060c18',
+            alabaster: '#faf9f6',
+            paper: '#f3f1ec',
+            ink: '#0f172a',
+            bioTeal: '#0d9488',
+            oncoCoral: '#e11d48',
+            genIndigo: '#4f46e5',
+          }
+        }
+      }
+    }
+  </script>
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #0f766e;
-      --accent-soft: #ccfbf1;
-      --border: #e2e8f0;
+      --midnight: #060c18;
+      --alabaster: #faf9f6;
+      --bio-teal: #0d9488;
+      --onco-coral: #e11d48;
+      --gen-indigo: #4f46e5;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      padding: 2rem 1rem 4rem;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      background-color: var(--alabaster);
+      color: #0f172a;
+      overflow-x: hidden;
     }
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
+
+    .paper-dots {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.085) 1px, transparent 1px);
+      background-size: 24px 24px;
     }
-    header {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2.25rem;
-      margin-bottom: 1.5rem;
+
+    .midnight-grid {
+      background-image:
+        linear-gradient(to right, rgba(20, 184, 166, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 184, 166, 0.05) 1px, transparent 1px);
+      background-size: 44px 44px;
     }
-    h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.35rem;
+
+    .editorial-italic {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
     }
-    .subtitle {
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 1.05rem;
-      margin-bottom: 0.75rem;
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .affiliation {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 1.25rem;
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
-    .links {
+
+    @keyframes floatGlyph {
+      0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.25; }
+      50% { transform: translateY(-16px) rotate(8deg); opacity: 0.55; }
+    }
+    .float-glyph {
+      animation: floatGlyph 6.5s ease-in-out infinite;
+    }
+
+    .pipeline-node {
+      cursor: pointer;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .pipeline-node:hover {
+      filter: drop-shadow(0 0 12px rgba(13, 148, 136, 0.45));
+    }
+    .pipeline-node.active rect.node-box {
+      stroke-width: 2.5px;
+      stroke: #0d9488;
+      fill: #f0fdfa;
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -28; }
+    }
+    .flow-line {
+      stroke-dasharray: 6 8;
+      animation: dashFlow 1.8s linear infinite;
+    }
+
+    .funnel-fill {
+      width: 0%;
+      transition: width 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .donut-segment {
+      transition: stroke-dashoffset 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
+      width: max-content;
+      animation: tickerMove 34s linear infinite;
     }
-    .links a {
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      transition: opacity 0.15s ease;
+    .ticker-track:hover {
+      animation-play-state: paused;
     }
-    .links a:hover { opacity: 0.8; }
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.75rem 2.25rem;
-      margin-bottom: 1.5rem;
-    }
-    h2 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-    p { color: #334155; margin-bottom: 0.85rem; }
-    p:last-child { margin-bottom: 0; }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 0.5rem;
-    }
-    .tag {
-      font-size: 0.85rem;
-      color: #334155;
-      background: #f1f5f9;
-      border: 1px solid var(--border);
-      padding: 0.3rem 0.7rem;
-      border-radius: 6px;
-    }
-    .pub-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
+
     .pub-item {
-      padding-left: 0.9rem;
-      border-left: 3px solid var(--accent);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     }
-    .pub-title {
-      font-weight: 600;
-      color: var(--text);
+    .pub-item.hidden-pub {
+      display: none;
     }
-    .pub-meta {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 0.15rem;
+    .pub-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(13, 148, 136, 0.45);
+      box-shadow: 0 14px 30px -12px rgba(15, 23, 42, 0.12);
     }
-    .pub-meta a {
-      color: var(--accent);
-      text-decoration: none;
+
+    @keyframes gelPulse {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
     }
-    .pub-meta a:hover { text-decoration: underline; }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 2rem;
+    .gel-band {
+      animation: gelPulse 2.8s ease-in-out infinite;
     }
-    @media (max-width: 600px) {
-      header, section { padding: 1.5rem; }
-      h1 { font-size: 1.6rem; }
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .nano-orbit {
+      transform-origin: center;
+      animation: orbitSpin 18s linear infinite;
+    }
+    .nano-orbit-reverse {
+      transform-origin: center;
+      animation: orbitSpin 24s linear infinite reverse;
+    }
+    @keyframes dotPulse {
+      0%, 100% { r: 3.5; opacity: 0.9; }
+      50% { r: 5; opacity: 1; }
+    }
+    .hot-dot {
+      animation: dotPulse 2.6s ease-in-out infinite;
     }
   </style>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <h1>Sohit Kashyap</h1>
-      <div class="subtitle">Ph.D. Scholar &amp; Project Associate-I</div>
-      <div class="affiliation">
-        Department of Human Genetics and Molecular Medicine &amp; Department of Pharmaceutical Sciences and Natural Products<br />
-        Central University of Punjab, Bathinda, India
+<body class="selection:bg-teal-500/20 selection:text-teal-900">
+
+  <!-- STICKY NAVIGATION BAR -->
+  <nav id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-white/10 bg-midnight/85 backdrop-blur-xl text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-400 via-cyan-500 to-indigo-500 flex items-center justify-center font-mono font-bold text-midnight text-sm shadow-lg shadow-teal-500/25">
+          SK
+        </span>
+        <div class="leading-tight">
+          <div class="font-semibold text-sm sm:text-base tracking-tight group-hover:text-teal-300 transition-colors">
+            Sohit Kashyap
+          </div>
+          <div class="font-mono text-[10px] text-slate-400 tracking-wider uppercase">Cancer Genomics • CUPB</div>
+        </div>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#pipeline" class="hover:text-teal-300 transition-colors">Pipeline</a>
+        <a href="#workflow" class="hover:text-teal-300 transition-colors">WES Workflow</a>
+        <a href="#pillars" class="hover:text-teal-300 transition-colors">Lab &amp; Omics</a>
+        <a href="#publications" class="hover:text-teal-300 transition-colors">Publications</a>
+        <a href="#timeline" class="hover:text-teal-300 transition-colors">Timeline</a>
+        <div class="h-4 w-px bg-white/15"></div>
+        <a href="https://github.com/drsohitkashyap" target="_blank" rel="noopener" class="hover:text-white transition-colors">GitHub</a>
+        <a href="https://scholar.google.com/citations?hl=en&user=SJ6SLCYAAAAJ" target="_blank" rel="noopener" class="hover:text-white transition-colors">Scholar</a>
+        <a href="https://orcid.org/0009-0003-6689-6823" target="_blank" rel="noopener" class="hover:text-white transition-colors">ORCID</a>
+        <a href="mailto:dr.sohitkashyap@gmail.com" class="px-4 py-1.5 rounded-full bg-teal-500 text-midnight font-semibold hover:bg-teal-400 transition-all shadow-md shadow-teal-500/20">
+          Email Me
+        </a>
       </div>
-      <div class="links">
-        <a href="https://github.com/drsohitkashyap" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://scholar.google.com/citations?hl=en&user=SJ6SLCYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-        <a href="https://orcid.org/0009-0003-6689-6823" target="_blank" rel="noopener">ORCID</a>
-        <a href="mailto:dr.sohitkashyap@gmail.com">Email</a>
+
+      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg text-slate-200 hover:bg-white/10 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-midnight/98 border-t border-white/10 px-6 py-5 space-y-3 text-sm font-medium">
+      <a href="#pipeline" class="block text-slate-200 hover:text-teal-300 py-1">Multi-Omics Pipeline</a>
+      <a href="#workflow" class="block text-slate-200 hover:text-teal-300 py-1">WES Workflow Framework</a>
+      <a href="#pillars" class="block text-slate-200 hover:text-teal-300 py-1">Research Pillars</a>
+      <a href="#publications" class="block text-slate-200 hover:text-teal-300 py-1">Publications (2025–2026)</a>
+      <a href="#timeline" class="block text-slate-200 hover:text-teal-300 py-1">Conferences &amp; Timeline</a>
+      <div class="pt-3 border-t border-white/10 flex flex-wrap gap-3">
+        <a href="https://github.com/drsohitkashyap" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full bg-white/10 text-xs">GitHub</a>
+        <a href="https://scholar.google.com/citations?hl=en&user=SJ6SLCYAAAAJ" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full bg-white/10 text-xs">Scholar</a>
+        <a href="https://orcid.org/0009-0003-6689-6823" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full bg-white/10 text-xs">ORCID</a>
+        <a href="mailto:dr.sohitkashyap@gmail.com" class="px-3 py-1.5 rounded-full bg-teal-500 text-midnight font-semibold text-xs">Email</a>
       </div>
-    </header>
+    </div>
+  </nav>
 
-    <section>
-      <h2>About</h2>
-      <p>
-        I am a cancer genomics and bioinformatics researcher investigating germline genetic variation, transcriptomic signatures, proteomic biomarkers, and natural-product-inspired therapeutics in triple-negative breast cancer (TNBC) and HER2-positive breast cancer.
-      </p>
-      <p>
-        My work combines computational whole-exome sequencing (WES) and RNA-seq analysis with wet-lab molecular oncology. Since February 2024, I have served as a Project Associate-I on a DST-PURSE funded project (GP-240) at the Central University of Punjab, where I also pursue my doctoral research.
-      </p>
-    </section>
+  <!-- 1. HERO SECTION -->
+  <header id="top" class="relative bg-midnight midnight-grid text-white pt-24 pb-14 lg:pt-28 lg:pb-20 overflow-hidden">
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-teal-500/20 blur-[120px]"></div>
+    <div class="pointer-events-none absolute top-1/3 right-0 w-[28rem] h-[28rem] rounded-full bg-indigo-600/20 blur-[130px]"></div>
+    <div class="pointer-events-none absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-rose-600/15 blur-[110px]"></div>
 
-    <section>
-      <h2>Technical &amp; Research Skills</h2>
-      <div class="tags">
-        <span class="tag">Whole-Exome Sequencing (WES)</span>
-        <span class="tag">VCF Variant Annotation</span>
-        <span class="tag">ACMG/AMP (Genoox Franklin)</span>
-        <span class="tag">REVEL Scoring</span>
-        <span class="tag">RNA-seq / DEG Analysis</span>
-        <span class="tag">R &amp; RStudio</span>
-        <span class="tag">Python</span>
-        <span class="tag">Linux / Ubuntu</span>
-        <span class="tag">Google Colab</span>
-        <span class="tag">Cell Culture (MCF-7, MDA-MB-231, A549)</span>
-        <span class="tag">Western Blotting &amp; SDS-PAGE</span>
-        <span class="tag">Flow Cytometry (BD FACS)</span>
-        <span class="tag">DNA/RNA/Protein Isolation</span>
-        <span class="tag">BioRender</span>
+    <span class="float-glyph pointer-events-none hidden md:block absolute top-28 left-[45%] font-mono text-4xl font-bold text-teal-400/25 select-none">A</span>
+    <span class="float-glyph pointer-events-none hidden md:block absolute bottom-32 left-[8%] font-mono text-3xl font-bold text-indigo-400/25 select-none" style="animation-delay:1.5s">G</span>
+    <span class="float-glyph pointer-events-none hidden md:block absolute top-44 right-[10%] font-mono text-4xl font-bold text-rose-400/25 select-none" style="animation-delay:2.8s">T</span>
+    <span class="float-glyph pointer-events-none hidden md:block absolute bottom-20 right-[32%] font-mono text-3xl font-bold text-cyan-400/25 select-none" style="animation-delay:4s">C</span>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-teal-400/30 text-teal-300 font-mono text-xs mb-6">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-teal-400"></span>
+            </span>
+            Ph.D. Scholar &amp; Project Associate-I • DST-PURSE (GP-240)
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.06] mb-5">
+            Decoding <span class="editorial-italic text-teal-300 font-normal">cancer genomes</span><br />
+            into precision <span class="editorial-italic text-rose-400 font-normal">therapies</span>.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed mb-4">
+            I am <span class="text-white font-semibold">Sohit Kashyap</span>, a translational cancer genomics researcher at the
+            <span class="text-teal-200">Central University of Punjab, Bathinda</span>, bridging
+            whole-exome sequencing, multi-omics bioinformatics, and wet-lab molecular oncology.
+          </p>
+
+          <p class="font-mono text-xs text-slate-400 mb-8">
+            Dept. of Human Genetics &amp; Molecular Medicine &nbsp;•&nbsp; Dept. of Pharmaceutical Sciences &amp; Natural Products
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 mb-10">
+            <a href="https://github.com/drsohitkashyap" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-teal-500 text-midnight font-semibold text-sm hover:bg-teal-400 hover:-translate-y-0.5 transition-all shadow-lg shadow-teal-500/25">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 007.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.73-1.53-2.55-.29-5.23-1.28-5.23-5.67 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 015.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.4-2.69 5.37-5.25 5.66.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              GitHub
+            </a>
+            <a href="https://scholar.google.com/citations?hl=en&user=SJ6SLCYAAAAJ" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white font-medium text-sm hover:bg-white/15 hover:border-teal-400/50 transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+              Google Scholar
+            </a>
+            <a href="https://orcid.org/0009-0003-6689-6823" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white font-medium text-sm hover:bg-white/15 hover:border-emerald-400/50 transition-all">
+              <span class="w-4 h-4 rounded-full bg-emerald-400/20 text-emerald-300 text-[10px] font-bold flex items-center justify-center">iD</span>
+              ORCID
+            </a>
+            <a href="mailto:dr.sohitkashyap@gmail.com"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-400/40 text-rose-200 font-medium text-sm hover:bg-rose-500 hover:text-white transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              Email
+            </a>
+          </div>
+
+          <!-- Public & Published Metrics Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+              <div class="text-2xl sm:text-3xl font-bold font-mono text-teal-300"><span class="counter" data-target="7">0</span>+</div>
+              <div class="text-[11px] sm:text-xs text-slate-300 mt-1 leading-snug">Peer-Reviewed Papers<br /><span class="text-slate-400">2025–2026</span></div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+              <div class="text-2xl sm:text-3xl font-bold font-mono text-rose-300"><span class="counter" data-target="2">0</span></div>
+              <div class="text-[11px] sm:text-xs text-slate-300 mt-1 leading-snug">First-Author<br /><span class="text-slate-400">Published Reviews</span></div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+              <div class="text-2xl sm:text-3xl font-bold font-mono text-indigo-300"><span class="counter" data-target="5">0</span></div>
+              <div class="text-[11px] sm:text-xs text-slate-300 mt-1 leading-snug">Conferences &amp; Talks<br /><span class="text-slate-400">2026 Symposia</span></div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+              <div class="text-2xl sm:text-3xl font-bold font-mono text-amber-300"><span class="counter" data-target="2">0</span>+</div>
+              <div class="text-[11px] sm:text-xs text-slate-300 mt-1 leading-snug">Years Research<br /><span class="text-slate-400">DST-PURSE (GP-240)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Animated Double-Helix DNA Canvas -->
+        <div class="lg:col-span-5 relative flex items-center justify-center">
+          <div class="relative w-full max-w-md aspect-[4/4.3] rounded-3xl bg-gradient-to-b from-slate-900/90 to-midnight/90 border border-white/10 shadow-2xl shadow-teal-900/20 overflow-hidden p-3">
+            <div class="absolute top-3 left-4 right-4 flex items-center justify-between z-10 pointer-events-none">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+              </div>
+              <span class="font-mono text-[10px] text-teal-300/80 tracking-wider">LIVE HELIX • GRCh38</span>
+            </div>
+            <canvas id="helix-canvas" class="w-full h-full rounded-2xl"></canvas>
+            <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[10px] font-mono text-slate-400 bg-midnight/80 backdrop-blur-md border border-white/10 rounded-xl px-3 py-2 pointer-events-none">
+              <span>WES • RNA-seq • Proteomics</span>
+              <span class="text-teal-300">Illustrative Schematic</span>
+            </div>
+          </div>
+        </div>
       </div>
-    </section>
+    </div>
 
-    <section>
-      <h2>Selected Publications</h2>
-      <ul class="pub-list">
-        <li class="pub-item">
-          <div class="pub-title">Green synthesis of copper cobalt oxide nanoparticles for anticancer, antioxidant and anti-inflammatory applications</div>
-          <div class="pub-meta"><em>Discover Chemistry</em> (Dec 2026) · <a href="https://doi.org/10.1007/s44371-026-01133-2" target="_blank" rel="noopener">DOI: 10.1007/s44371-026-01133-2</a></div>
-        </li>
-        <li class="pub-item">
-          <div class="pub-title">Multitalented bimetallic copper-iron nanoparticles: Green synthesis, characterization, DFT calculations, anticancer, antioxidant, and anti-inflammatory efficacy</div>
-          <div class="pub-meta"><em>Journal of Molecular Structure</em> (Nov 2026) · <a href="https://doi.org/10.1016/j.molstruc.2026.146792" target="_blank" rel="noopener">DOI: 10.1016/j.molstruc.2026.146792</a></div>
-        </li>
-        <li class="pub-item">
-          <div class="pub-title">Epigenetic modulators in triple-negative breast cancer: epigenetic modifications and future treatment perspectives</div>
-          <div class="pub-meta"><em>Epigenomics</em> (Aug 2026) · <a href="https://doi.org/10.1080/17501911.2026.2698002" target="_blank" rel="noopener">DOI: 10.1080/17501911.2026.2698002</a></div>
-        </li>
-        <li class="pub-item">
-          <div class="pub-title">Uncovering common genetic risk factors in migraine and epilepsy through whole exome sequencing</div>
-          <div class="pub-meta"><em>Epileptic Disorders</em> (Apr 2026) · <a href="https://doi.org/10.1002/epd2.70147" target="_blank" rel="noopener">DOI: 10.1002/epd2.70147</a></div>
-        </li>
-        <li class="pub-item">
-          <div class="pub-title">Proteomic signatures in triple-negative breast cancer (First Author)</div>
-          <div class="pub-meta"><em>Journal of Proteomics</em> (Mar 2026) · <a href="https://doi.org/10.1016/j.jprot.2026.105598" target="_blank" rel="noopener">DOI: 10.1016/j.jprot.2026.105598</a></div>
-        </li>
-        <li class="pub-item">
-          <div class="pub-title">Pharmacology and Pharmacogenomics of Anti-Migraine Drugs</div>
-          <div class="pub-meta"><em>CNS &amp; Neurological Disorders - Drug Targets</em> (Mar 2026) · <a href="https://doi.org/10.2174/0118715273402957251210064344" target="_blank" rel="noopener">DOI: 10.2174/0118715273402957251210064344</a></div>
-        </li>
-        <li class="pub-item">
-          <div class="pub-title">Beta-Ketothiolase Deficiency: A Comprehensive Review of Genetic Variants and Pathophysiology (First Author)</div>
-          <div class="pub-meta"><em>Annals of Child Neurology</em> (Oct 2025) · <a href="https://doi.org/10.26815/acn.2025.00941" target="_blank" rel="noopener">DOI: 10.26815/acn.2025.00941</a></div>
-        </li>
-      </ul>
-    </section>
+    <!-- Safe Methodology Ticker Strip -->
+    <div class="mt-14 border-y border-white/10 bg-white/[0.03] py-3 overflow-hidden">
+      <div class="ticker-track font-mono text-xs text-slate-300/80 tracking-wider flex items-center gap-10">
+        <span><span class="text-teal-400">GENOMICS:</span> Whole-Exome Sequencing (WES)</span>
+        <span><span class="text-rose-400">ANNOTATION:</span> ACMG/AMP • Genoox Franklin</span>
+        <span><span class="text-indigo-400">SCORING:</span> REVEL Ensemble Pathogenicity</span>
+        <span><span class="text-amber-400">MULTI-OMICS:</span> RNA-seq / DEG &amp; Proteomics</span>
+        <span><span class="text-teal-400">CELL LINES:</span> MCF-7 • MDA-MB-231 • A549</span>
+        <span><span class="text-rose-400">ASSAYS:</span> Western Blot • BD FACS • TRIzol</span>
+        <span><span class="text-teal-400">GENOMICS:</span> Whole-Exome Sequencing (WES)</span>
+        <span><span class="text-rose-400">ANNOTATION:</span> ACMG/AMP • Genoox Franklin</span>
+        <span><span class="text-indigo-400">SCORING:</span> REVEL Ensemble Pathogenicity</span>
+        <span><span class="text-amber-400">MULTI-OMICS:</span> RNA-seq / DEG &amp; Proteomics</span>
+        <span><span class="text-teal-400">CELL LINES:</span> MCF-7 • MDA-MB-231 • A549</span>
+        <span><span class="text-rose-400">ASSAYS:</span> Western Blot • BD FACS • TRIzol</span>
+      </div>
+    </div>
+  </header>
 
-    <section>
-      <h2>Presentations &amp; Conferences</h2>
-      <p>
-        <strong>ISHG 2026 (50th Annual Meeting, Indian Society of Human Genetics)</strong> — Poster Presentation, PGIMER Chandigarh (Feb 2026).
-      </p>
-      <p>
-        <strong>International Conference on Transforming Breast Cancer Care</strong> — Presentation on germline EMT-associated genetic variations in breast cancer via WES in Malwa region patients, Central University of Punjab (Feb 2026).
-      </p>
-    </section>
+  <!-- 2. INTERACTIVE MULTI-OMICS RESEARCH PIPELINE -->
+  <section id="pipeline" class="bg-alabaster paper-dots py-20 sm:py-24 border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-bioTeal font-semibold">Interactive Methodology • Click Any Stage</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink mt-2">
+            Translational <span class="editorial-italic text-bioTeal font-normal">Multi-Omics</span> Pipeline
+          </h2>
+        </div>
+        <p class="max-w-md text-sm text-slate-600 leading-relaxed">
+          From wet-lab biospecimens and breast cancer cell lines to clinical variant curation and targeted TNBC/HER2+ biomarker discovery.
+        </p>
+      </div>
 
-    <footer>
-      &copy; 2026 Sohit Kashyap
-    </footer>
-  </div>
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-8 overflow-x-auto reveal">
+        <svg viewBox="0 0 1120 230" class="w-full min-w-[780px] h-auto" role="img" aria-label="Interactive Multi-Omics Research Pipeline Diagram">
+          <defs>
+            <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+            </marker>
+          </defs>
+
+          <line x1="196" y1="108" x2="238" y2="108" stroke="#0d9488" stroke-width="2.5" class="flow-line" marker-end="url(#arrowTeal)"/>
+          <line x1="422" y1="108" x2="464" y2="108" stroke="#0d9488" stroke-width="2.5" class="flow-line" marker-end="url(#arrowTeal)"/>
+          <line x1="648" y1="108" x2="690" y2="108" stroke="#0d9488" stroke-width="2.5" class="flow-line" marker-end="url(#arrowTeal)"/>
+          <line x1="874" y1="108" x2="916" y2="108" stroke="#0d9488" stroke-width="2.5" class="flow-line" marker-end="url(#arrowTeal)"/>
+
+          <!-- STAGE 1 -->
+          <g class="pipeline-node active" data-stage="1">
+            <rect class="node-box" x="12" y="28" width="184" height="160" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <rect x="28" y="42" width="58" height="20" rx="10" fill="#ccfbf1"/>
+            <text x="57" y="56" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="600" fill="#0f766e">STAGE 01</text>
+            <g transform="translate(76, 72)">
+              <rect x="10" y="2" width="14" height="32" rx="7" fill="#f1f5f9" stroke="#0d9488" stroke-width="2"/>
+              <rect x="12" y="18" width="10" height="14" rx="4" fill="#e11d48" opacity="0.85"/>
+              <line x1="8" y1="2" x2="26" y2="2" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="36" cy="24" r="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.8"/>
+              <circle cx="36" cy="24" r="2.5" fill="#4f46e5"/>
+            </g>
+            <text x="104" y="132" text-anchor="middle" font-family="Space Grotesk" font-size="14" font-weight="700" fill="#0f172a">Samples &amp; Wet-Lab</text>
+            <text x="104" y="152" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" fill="#475569">WBC Pellets • TRIzol gDNA</text>
+            <text x="104" y="168" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#64748b">MCF-7 • MDA-MB-231 • A549</text>
+          </g>
+
+          <!-- STAGE 2 -->
+          <g class="pipeline-node" data-stage="2">
+            <rect class="node-box" x="238" y="28" width="184" height="160" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <rect x="254" y="42" width="58" height="20" rx="10" fill="#e0e7ff"/>
+            <text x="283" y="56" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="600" fill="#4338ca">STAGE 02</text>
+            <g transform="translate(294, 72)">
+              <rect x="0" y="6" width="68" height="6" rx="3" fill="#4f46e5"/>
+              <rect x="10" y="16" width="54" height="6" rx="3" fill="#0d9488"/>
+              <rect x="4" y="26" width="62" height="6" rx="3" fill="#e11d48" opacity="0.85"/>
+              <rect x="30" y="16" width="5" height="6" fill="#fde047"/>
+            </g>
+            <text x="330" y="132" text-anchor="middle" font-family="Space Grotesk" font-size="14" font-weight="700" fill="#0f172a">WES Sequencing</text>
+            <text x="330" y="152" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" fill="#475569">GRCh38 Alignment • QC</text>
+            <text x="330" y="168" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#64748b">Variant Calling (VCF)</text>
+          </g>
+
+          <!-- STAGE 3 -->
+          <g class="pipeline-node" data-stage="3">
+            <rect class="node-box" x="464" y="28" width="184" height="160" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <rect x="480" y="42" width="58" height="20" rx="10" fill="#ffe4e6"/>
+            <text x="509" y="56" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="600" fill="#be123c">STAGE 03</text>
+            <g transform="translate(534, 70)">
+              <polygon points="0,2 44,2 28,22 28,36 16,32 16,22" fill="#e11d48" opacity="0.18" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/>
+              <line x1="6" y1="9" x2="38" y2="9" stroke="#0d9488" stroke-width="2"/>
+            </g>
+            <text x="556" y="132" text-anchor="middle" font-family="Space Grotesk" font-size="14" font-weight="700" fill="#0f172a">Prioritization</text>
+            <text x="556" y="152" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" fill="#475569">MAF &amp; Quality Filtering</text>
+            <text x="556" y="168" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#64748b">Oncogene / TSG Panel</text>
+          </g>
+
+          <!-- STAGE 4 -->
+          <g class="pipeline-node" data-stage="4">
+            <rect class="node-box" x="690" y="28" width="184" height="160" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <rect x="706" y="42" width="58" height="20" rx="10" fill="#fef3c7"/>
+            <text x="735" y="56" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="600" fill="#b45309">STAGE 04</text>
+            <g transform="translate(760, 70)">
+              <polygon points="22,2 39,12 39,30 22,40 5,30 5,12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+              <circle cx="22" cy="21" r="6" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="3 2"/>
+            </g>
+            <text x="782" y="132" text-anchor="middle" font-family="Space Grotesk" font-size="14" font-weight="700" fill="#0f172a">In Silico &amp; MD</text>
+            <text x="782" y="152" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" fill="#475569">ACMG/AMP • REVEL</text>
+            <text x="782" y="168" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#64748b">Structural Modeling</text>
+          </g>
+
+          <!-- STAGE 5 -->
+          <g class="pipeline-node" data-stage="5">
+            <rect class="node-box" x="916" y="28" width="184" height="160" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <rect x="932" y="42" width="58" height="20" rx="10" fill="#dcfce7"/>
+            <text x="961" y="56" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="600" fill="#15803d">STAGE 05</text>
+            <g transform="translate(986, 70)">
+              <circle cx="22" cy="20" r="15" fill="#dcfce7" stroke="#0d9488" stroke-width="2"/>
+              <circle cx="22" cy="20" r="7" fill="none" stroke="#e11d48" stroke-width="2"/>
+              <circle cx="22" cy="20" r="2.5" fill="#e11d48"/>
+            </g>
+            <text x="1008" y="132" text-anchor="middle" font-family="Space Grotesk" font-size="14" font-weight="700" fill="#0f172a">Clinical Insight</text>
+            <text x="1008" y="152" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" fill="#475569">TNBC &amp; HER2+ Targets</text>
+            <text x="1008" y="168" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#64748b">Biomarkers &amp; Therapeutics</text>
+          </g>
+        </svg>
+
+        <div id="stage-detail" class="mt-6 rounded-2xl bg-alabaster border border-slate-200 p-5 sm:p-6 transition-all duration-300">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <span id="stage-badge" class="inline-block w-fit font-mono text-xs px-2.5 py-1 rounded-full bg-teal-100 text-teal-800 font-semibold">
+              STAGE 01 — SAMPLES &amp; WET-LAB
+            </span>
+            <span id="stage-meta" class="font-mono text-xs text-slate-500">Central University of Punjab • DST-PURSE</span>
+          </div>
+          <h3 id="stage-title" class="text-lg sm:text-xl font-bold text-ink mb-2">Biospecimen Processing, gDNA Extraction &amp; Cell Culture</h3>
+          <p id="stage-desc" class="text-sm text-slate-600 leading-relaxed">
+            Processing peripheral blood and WBC pellets for high-integrity genomic DNA extraction using TRIzol and kit-based protocols, alongside functional molecular oncology assays in MCF-7, MDA-MB-231 (TNBC), and A549 cancer cell lines.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ILLUSTRATIVE WES FILTERING ARCHITECTURE -->
+  <section id="workflow" class="bg-midnight midnight-grid text-white py-20 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12 reveal">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-teal-400 font-semibold">Illustrative Methodology • No Unpublished Data Shown</span>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-2">
+          Germline WES <span class="editorial-italic text-teal-300 font-normal">Filtering Architecture</span>
+        </h2>
+        <p class="text-sm text-slate-300 mt-2 max-w-2xl">
+          Schematic overview of the multi-tier bioinformatics framework used to prioritize rare, potentially pathogenic germline variants from whole-exome sequencing data.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 reveal">
+        <!-- Left: Generic Animated Prioritization Funnel -->
+        <div class="lg:col-span-7 bg-white/[0.04] border border-white/10 rounded-3xl p-6 sm:p-8 backdrop-blur-md">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-bold text-white">Example Variant Filtering Funnel</h3>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30">
+              Workflow Schematic
+            </span>
+          </div>
+
+          <div class="space-y-6" id="funnel-section">
+            <div class="group">
+              <div class="flex justify-between text-xs sm:text-sm mb-2">
+                <span class="text-slate-200 font-medium">Tier 1 — Raw Called Variants (VCF)</span>
+                <span class="font-mono text-teal-300 font-semibold">GRCh38 Alignment</span>
+              </div>
+              <div class="h-5 rounded-full bg-slate-800/90 overflow-hidden p-1">
+                <div class="funnel-fill h-full rounded-full bg-gradient-to-r from-teal-400 to-cyan-400" data-width="100%"></div>
+              </div>
+            </div>
+            <div class="group">
+              <div class="flex justify-between text-xs sm:text-sm mb-2">
+                <span class="text-slate-200 font-medium">Tier 2 — Depth, Quality &amp; Population MAF Filter</span>
+                <span class="font-mono text-indigo-300 font-semibold">QC Passed</span>
+              </div>
+              <div class="h-5 rounded-full bg-slate-800/90 overflow-hidden p-1">
+                <div class="funnel-fill h-full rounded-full bg-gradient-to-r from-cyan-400 to-indigo-400" data-width="72%"></div>
+              </div>
+            </div>
+            <div class="group">
+              <div class="flex justify-between text-xs sm:text-sm mb-2">
+                <span class="text-slate-200 font-medium">Tier 3 — Predicted Damaging &amp; ACMG/AMP Review</span>
+                <span class="font-mono text-rose-300 font-semibold">REVEL • Franklin</span>
+              </div>
+              <div class="h-5 rounded-full bg-slate-800/90 overflow-hidden p-1">
+                <div class="funnel-fill h-full rounded-full bg-gradient-to-r from-indigo-400 to-rose-400" data-width="40%"></div>
+              </div>
+            </div>
+            <div class="group">
+              <div class="flex justify-between text-xs sm:text-sm mb-2">
+                <span class="text-slate-200 font-medium">Tier 4 — Curated Candidate Panel</span>
+                <span class="font-mono text-amber-300 font-semibold">Structural Follow-up</span>
+              </div>
+              <div class="h-5 rounded-full bg-slate-800/90 overflow-hidden p-1">
+                <div class="funnel-fill h-full rounded-full bg-gradient-to-r from-rose-400 to-amber-400" data-width="22%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-white/10">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-300 mb-2">
+              <span>RESEARCH STATUS</span>
+              <span class="text-teal-300">Manuscript in Preparation</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Specific cohort counts, subtype distributions, and candidate gene findings are intentionally withheld prior to peer-reviewed submission and publication.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Illustrative Functional Category Donut -->
+        <div class="lg:col-span-5 bg-white/[0.04] border border-white/10 rounded-3xl p-6 sm:p-8 backdrop-blur-md flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-white mb-1">Variant Curation Focus</h3>
+            <p class="text-xs text-slate-400">Hover segments to inspect illustrative functional categories</p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col items-center justify-center gap-6 my-6">
+            <div class="relative w-52 h-52">
+              <svg viewBox="0 0 180 180" class="w-full h-full -rotate-90">
+                <circle cx="90" cy="90" r="68" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="22"/>
+                <circle id="donut-onco" class="donut-segment cursor-pointer" cx="90" cy="90" r="68" fill="none"
+                        stroke="#e11d48" stroke-width="22" stroke-dasharray="213.63 427.26" stroke-dashoffset="213.63"
+                        stroke-linecap="round"/>
+                <circle id="donut-tsg" class="donut-segment cursor-pointer" cx="90" cy="90" r="68" fill="none"
+                        stroke="#0d9488" stroke-width="22" stroke-dasharray="213.63 427.26" stroke-dashoffset="213.63"
+                        transform="rotate(180 90 90)" stroke-linecap="round"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                <span id="donut-center-num" class="text-xl font-bold font-mono text-white">WES</span>
+                <span id="donut-center-label" class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Gene Classes</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 w-full">
+              <div id="legend-onco" class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 cursor-pointer hover:bg-rose-500/20 transition-colors">
+                <div class="flex items-center gap-2 text-xs font-mono text-rose-300">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>ONCOGENES
+                </div>
+                <div class="text-sm font-semibold text-white mt-1.5">Gain-of-Function</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Proliferation &amp; EMT</div>
+              </div>
+              <div id="legend-tsg" class="p-3.5 rounded-2xl bg-teal-500/10 border border-teal-500/30 cursor-pointer hover:bg-teal-500/20 transition-colors">
+                <div class="flex items-center gap-2 text-xs font-mono text-teal-300">
+                  <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>TSGs
+                </div>
+                <div class="text-sm font-semibold text-white mt-1.5">Loss-of-Function</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">DNA Repair &amp; MMR</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ILLUSTRATED RESEARCH PILLARS BENTO GRID -->
+  <section id="pillars" class="bg-paper paper-dots py-20 sm:py-24 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-genIndigo font-semibold">Core Competencies &amp; Techniques</span>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink mt-2">
+          Illustrated <span class="editorial-italic text-genIndigo font-normal">Research</span> Pillars
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 reveal">
+        <!-- PILLAR A -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="grid sm:grid-cols-2 gap-6 items-center">
+            <div class="rounded-2xl bg-slate-950 p-4 border border-slate-800">
+              <svg viewBox="0 0 220 130" class="w-full h-auto" aria-label="Western Blot and Flow Cytometry Schematic">
+                <text x="10" y="14" font-family="JetBrains Mono" font-size="8" fill="#94a3b8">WESTERN BLOT</text>
+                <rect x="10" y="22" width="18" height="92" rx="3" fill="#1e293b"/>
+                <rect x="34" y="22" width="18" height="92" rx="3" fill="#1e293b"/>
+                <rect x="58" y="22" width="18" height="92" rx="3" fill="#1e293b"/>
+                <rect x="13" y="34" width="12" height="3" rx="1.5" fill="#94a3b8"/>
+                <rect x="13" y="52" width="12" height="3" rx="1.5" fill="#94a3b8"/>
+                <rect x="13" y="72" width="12" height="3" rx="1.5" fill="#94a3b8"/>
+                <rect x="13" y="96" width="12" height="3" rx="1.5" fill="#94a3b8"/>
+                <rect class="gel-band" x="37" y="48" width="12" height="6" rx="2" fill="#2dd4bf"/>
+                <rect class="gel-band" x="61" y="46" width="12" height="8" rx="2" fill="#f43f5e" style="animation-delay:0.8s"/>
+                <rect x="37" y="94" width="12" height="6" rx="2" fill="#e2e8f0"/>
+                <rect x="61" y="94" width="12" height="6" rx="2" fill="#e2e8f0"/>
+                <text x="110" y="14" font-family="JetBrains Mono" font-size="8" fill="#94a3b8">BD FACS</text>
+                <rect x="110" y="22" width="96" height="92" rx="4" fill="#0f172a" stroke="#334155"/>
+                <line x1="158" y1="22" x2="158" y2="114" stroke="#475569" stroke-dasharray="3 3"/>
+                <line x1="110" y1="68" x2="206" y2="68" stroke="#475569" stroke-dasharray="3 3"/>
+                <circle cx="130" cy="92" r="2.2" fill="#2dd4bf"/>
+                <circle cx="138" cy="84" r="2.5" fill="#2dd4bf"/>
+                <circle cx="125" cy="80" r="2" fill="#2dd4bf"/>
+                <circle cx="144" cy="96" r="2.2" fill="#2dd4bf"/>
+                <circle class="hot-dot" cx="182" cy="44" r="3.5" fill="#f43f5e"/>
+                <circle cx="174" cy="52" r="2.5" fill="#f43f5e"/>
+                <circle cx="190" cy="38" r="2.2" fill="#fb7185"/>
+                <circle cx="186" cy="88" r="2.2" fill="#818cf8"/>
+              </svg>
+            </div>
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-bioTeal font-semibold">01 / Wet-Lab Oncology</span>
+              <h3 class="text-xl font-bold text-ink mt-1 mb-2">DNA/RNA/Protein &amp; Cell Assays</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Mammalian cell culture (MCF-7, MDA-MB-231, A549), nucleic acid &amp; protein isolation, SDS-PAGE, Western blotting, and apoptosis/cell-cycle flow cytometry (BD FACS).
+              </p>
+              <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+                <span class="px-2 py-1 rounded-md bg-teal-50 text-teal-800 border border-teal-200">Western Blot</span>
+                <span class="px-2 py-1 rounded-md bg-rose-50 text-rose-800 border border-rose-200">BD FACS</span>
+                <span class="px-2 py-1 rounded-md bg-slate-100 text-slate-700">TRIzol</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PILLAR B -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="grid sm:grid-cols-2 gap-6 items-center">
+            <div class="rounded-2xl bg-slate-950 p-4 border border-slate-800">
+              <svg viewBox="0 0 220 130" class="w-full h-auto" aria-label="Lollipop Mutation Plot Schematic">
+                <text x="10" y="14" font-family="JetBrains Mono" font-size="8" fill="#94a3b8">LOLLIPOP • VARIANT MAP</text>
+                <rect x="14" y="92" width="192" height="10" rx="5" fill="#1e293b"/>
+                <rect x="30" y="88" width="44" height="18" rx="4" fill="#4f46e5"/>
+                <text x="52" y="100" text-anchor="middle" font-family="JetBrains Mono" font-size="6.5" fill="#fff">DOMAIN A</text>
+                <rect x="100" y="88" width="52" height="18" rx="4" fill="#0d9488"/>
+                <text x="126" y="100" text-anchor="middle" font-family="JetBrains Mono" font-size="6.5" fill="#fff">DOMAIN B</text>
+                <rect x="166" y="88" width="28" height="18" rx="4" fill="#e11d48"/>
+                <line x1="46" y1="88" x2="46" y2="54" stroke="#64748b" stroke-width="1.5"/>
+                <circle cx="46" cy="52" r="4.5" fill="#2dd4bf"/>
+                <line x1="78" y1="92" x2="78" y2="66" stroke="#64748b" stroke-width="1.5"/>
+                <circle cx="78" cy="64" r="3.5" fill="#818cf8"/>
+                <line x1="122" y1="88" x2="122" y2="32" stroke="#f43f5e" stroke-width="2"/>
+                <circle class="hot-dot" cx="122" cy="30" r="5" fill="#f43f5e"/>
+                <line x1="142" y1="88" x2="142" y2="50" stroke="#64748b" stroke-width="1.5"/>
+                <circle cx="142" cy="48" r="4" fill="#fbbf24"/>
+                <line x1="180" y1="88" x2="180" y2="42" stroke="#64748b" stroke-width="1.5"/>
+                <circle cx="180" cy="40" r="4.5" fill="#2dd4bf"/>
+                <text x="122" y="20" text-anchor="middle" font-family="JetBrains Mono" font-size="7" fill="#fda4af">Illustrative</text>
+              </svg>
+            </div>
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-oncoCoral font-semibold">02 / Cancer Genomics &amp; WES</span>
+              <h3 class="text-xl font-bold text-ink mt-1 mb-2">Germline Variant Interpretation</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                End-to-end VCF filtering, ACMG/AMP clinical classification on Genoox Franklin, and REVEL pathogenicity scoring across hereditary cancer cohorts.
+              </p>
+              <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+                <span class="px-2 py-1 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200">R / Python</span>
+                <span class="px-2 py-1 rounded-md bg-teal-50 text-teal-800 border border-teal-200">Genoox Franklin</span>
+                <span class="px-2 py-1 rounded-md bg-amber-50 text-amber-800 border border-amber-200">REVEL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PILLAR C -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="grid sm:grid-cols-2 gap-6 items-center">
+            <div class="rounded-2xl bg-slate-950 p-4 border border-slate-800">
+              <svg viewBox="0 0 220 130" class="w-full h-auto" aria-label="Volcano Plot Differential Expression Schematic">
+                <text x="10" y="14" font-family="JetBrains Mono" font-size="8" fill="#94a3b8">VOLCANO PLOT • DEGs</text>
+                <line x1="22" y1="108" x2="206" y2="108" stroke="#475569" stroke-width="1.2"/>
+                <line x1="114" y1="24" x2="114" y2="108" stroke="#334155" stroke-dasharray="3 3"/>
+                <line x1="22" y1="74" x2="206" y2="74" stroke="#334155" stroke-dasharray="3 3"/>
+                <circle cx="102" cy="96" r="2.2" fill="#64748b"/>
+                <circle cx="118" cy="92" r="2.2" fill="#64748b"/>
+                <circle cx="110" cy="84" r="2" fill="#64748b"/>
+                <circle cx="128" cy="88" r="2.2" fill="#64748b"/>
+                <circle cx="94" cy="88" r="2.2" fill="#64748b"/>
+                <circle cx="122" cy="100" r="2" fill="#64748b"/>
+                <circle cx="52" cy="48" r="3" fill="#2dd4bf"/>
+                <circle cx="64" cy="58" r="2.8" fill="#2dd4bf"/>
+                <circle class="hot-dot" cx="42" cy="36" r="3.8" fill="#14b8a6"/>
+                <circle cx="72" cy="64" r="2.5" fill="#2dd4bf"/>
+                <circle cx="164" cy="54" r="3" fill="#f43f5e"/>
+                <circle cx="176" cy="42" r="3.2" fill="#f43f5e"/>
+                <circle class="hot-dot" cx="188" cy="32" r="4" fill="#fb7185"/>
+                <circle cx="152" cy="64" r="2.5" fill="#f43f5e"/>
+                <text x="114" y="122" text-anchor="middle" font-family="JetBrains Mono" font-size="7" fill="#94a3b8">log2 Fold Change</text>
+              </svg>
+            </div>
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-genIndigo font-semibold">03 / Multi-Omics</span>
+              <h3 class="text-xl font-bold text-ink mt-1 mb-2">Transcriptomics &amp; Proteomics</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Differential gene expression (RNA-seq / DEG) workflows, pathway enrichment, and translational proteomic biomarker discovery in TNBC &amp; HER2+ breast cancer.
+              </p>
+              <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+                <span class="px-2 py-1 rounded-md bg-teal-50 text-teal-800 border border-teal-200">RNA-seq</span>
+                <span class="px-2 py-1 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200">Proteomics</span>
+                <span class="px-2 py-1 rounded-md bg-slate-100 text-slate-700">IIT Ropar Collab</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PILLAR D -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="grid sm:grid-cols-2 gap-6 items-center">
+            <div class="rounded-2xl bg-slate-950 p-4 border border-slate-800 flex items-center justify-center">
+              <svg viewBox="0 0 220 130" class="w-full h-auto" aria-label="Bimetallic Core-Shell Nanoparticle Schematic">
+                <text x="10" y="14" font-family="JetBrains Mono" font-size="8" fill="#94a3b8">CORE-SHELL • Cu-Fe / CuCo2O4</text>
+                <g transform="translate(110, 72)">
+                  <g class="nano-orbit">
+                    <circle cx="0" cy="0" r="44" fill="none" stroke="#334155" stroke-dasharray="4 4"/>
+                    <circle cx="44" cy="0" r="4" fill="#2dd4bf"/>
+                    <circle cx="-44" cy="0" r="4" fill="#f43f5e"/>
+                    <circle cx="0" cy="44" r="4" fill="#818cf8"/>
+                    <circle cx="0" cy="-44" r="4" fill="#fbbf24"/>
+                  </g>
+                  <g class="nano-orbit-reverse">
+                    <circle cx="0" cy="0" r="31" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="6 3"/>
+                    <circle cx="22" cy="-22" r="2.8" fill="#5eead4"/>
+                    <circle cx="-22" cy="22" r="2.8" fill="#fda4af"/>
+                  </g>
+                  <circle cx="0" cy="0" r="19" fill="url(#coreGrad)"/>
+                  <circle cx="0" cy="0" r="8" fill="#0f172a" opacity="0.35"/>
+                </g>
+                <defs>
+                  <radialGradient id="coreGrad" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#5eead4"/>
+                    <stop offset="55%" stop-color="#4f46e5"/>
+                    <stop offset="100%" stop-color="#e11d48"/>
+                  </radialGradient>
+                </defs>
+              </svg>
+            </div>
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-amber-600 font-semibold">04 / Nanomedicine</span>
+              <h3 class="text-xl font-bold text-ink mt-1 mb-2">Nanotherapeutics &amp; DFT</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Green-synthesized bimetallic nanoparticles (Cu-Fe, copper cobalt oxide), DFT calculations, and epigenetic modulators evaluated for anticancer efficacy.
+              </p>
+              <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+                <span class="px-2 py-1 rounded-md bg-amber-50 text-amber-800 border border-amber-200">Green Synthesis</span>
+                <span class="px-2 py-1 rounded-md bg-rose-50 text-rose-800 border border-rose-200">Anticancer</span>
+                <span class="px-2 py-1 rounded-md bg-slate-100 text-slate-700">DFT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FILTERABLE PUBLICATIONS ARCHIVE (ALL PUBLISHED) -->
+  <section id="publications" class="bg-alabaster py-20 sm:py-24 border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-bioTeal font-semibold">Peer-Reviewed Bibliography</span>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink mt-2">
+          Selected <span class="editorial-italic text-bioTeal font-normal">Publications</span> (2025–2026)
+        </h2>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-2 mb-10 reveal" id="pub-filters">
+        <button data-filter="all" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-midnight text-white shadow-sm transition-all">All (7)</button>
+        <button data-filter="first-author" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-slate-300 text-slate-700 hover:border-teal-500 transition-all">First Author (2)</button>
+        <button data-filter="breast-cancer" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-slate-300 text-slate-700 hover:border-rose-500 transition-all">Breast Cancer &amp; Genomics</button>
+        <button data-filter="nanomed" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-slate-300 text-slate-700 hover:border-indigo-500 transition-all">Nanomedicine</button>
+        <button data-filter="neuro" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-slate-300 text-slate-700 hover:border-amber-500 transition-all">Neurogenetics</button>
+      </div>
+
+      <div class="space-y-4 reveal" id="pub-list">
+        <article class="pub-item bg-white rounded-2xl border border-slate-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-tags="nanomed">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">Dec 2026</span>
+              <span class="text-xs font-semibold text-bioTeal">Discover Chemistry</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-ink leading-snug">
+              Green synthesis of copper cobalt oxide nanoparticles for anticancer, antioxidant and anti-inflammatory applications
+            </h3>
+          </div>
+          <a href="https://doi.org/10.1007/s44371-026-01133-2" target="_blank" rel="noopener" class="shrink-0 font-mono text-xs px-4 py-2 rounded-xl bg-slate-100 hover:bg-midnight hover:text-white text-slate-700 transition-colors">
+            DOI ↗
+          </a>
+        </article>
+
+        <article class="pub-item bg-white rounded-2xl border border-slate-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-tags="nanomed">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">Nov 2026</span>
+              <span class="text-xs font-semibold text-bioTeal">Journal of Molecular Structure</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-ink leading-snug">
+              Multitalented bimetallic copper-iron nanoparticles: Green synthesis, characterization, DFT calculations, anticancer, antioxidant, and anti-inflammatory efficacy
+            </h3>
+          </div>
+          <a href="https://doi.org/10.1016/j.molstruc.2026.146792" target="_blank" rel="noopener" class="shrink-0 font-mono text-xs px-4 py-2 rounded-xl bg-slate-100 hover:bg-midnight hover:text-white text-slate-700 transition-colors">
+            DOI ↗
+          </a>
+        </article>
+
+        <article class="pub-item bg-white rounded-2xl border border-slate-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-tags="breast-cancer">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">Aug 2026</span>
+              <span class="text-xs font-semibold text-oncoCoral">Epigenomics</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-ink leading-snug">
+              Epigenetic modulators in triple-negative breast cancer: epigenetic modifications and future treatment perspectives
+            </h3>
+          </div>
+          <a href="https://doi.org/10.1080/17501911.2026.2698002" target="_blank" rel="noopener" class="shrink-0 font-mono text-xs px-4 py-2 rounded-xl bg-slate-100 hover:bg-midnight hover:text-white text-slate-700 transition-colors">
+            DOI ↗
+          </a>
+        </article>
+
+        <article class="pub-item bg-white rounded-2xl border border-slate-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-tags="neuro breast-cancer">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Apr 2026</span>
+              <span class="text-xs font-semibold text-slate-700">Epileptic Disorders</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-ink leading-snug">
+              Uncovering common genetic risk factors in migraine and epilepsy through whole exome sequencing
+            </h3>
+          </div>
+          <a href="https://doi.org/10.1002/epd2.70147" target="_blank" rel="noopener" class="shrink-0 font-mono text-xs px-4 py-2 rounded-xl bg-slate-100 hover:bg-midnight hover:text-white text-slate-700 transition-colors">
+            DOI ↗
+          </a>
+        </article>
+
+        <article class="pub-item bg-white rounded-2xl border border-slate-200 border-l-4 border-l-bioTeal p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-tags="first-author breast-cancer">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-teal-600 text-white font-semibold">FIRST AUTHOR</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">Mar 2026</span>
+              <span class="text-xs font-semibold text-bioTeal">Journal of Proteomics</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-ink leading-snug">
+              Proteomic signatures in triple-negative breast cancer
+            </h3>
+          </div>
+          <a href="https://doi.org/10.1016/j.jprot.2026.105598" target="_blank" rel="noopener" class="shrink-0 font-mono text-xs px-4 py-2 rounded-xl bg-teal-600 text-white hover:bg-teal-700 transition-colors">
+            DOI ↗
+          </a>
+        </article>
+
+        <article class="pub-item bg-white rounded-2xl border border-slate-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-tags="neuro">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Mar 2026</span>
+              <span class="text-xs font-semibold text-slate-700">CNS &amp; Neurological Disorders - Drug Targets</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-ink leading-snug">
+              Pharmacology and pharmacogenomics of anti-migraine drugs
+            </h3>
+          </div>
+          <a href="https://doi.org/10.2174/0118715273402957251210064344" target="_blank" rel="noopener" class="shrink-0 font-mono text-xs px-4 py-2 rounded-xl bg-slate-100 hover:bg-midnight hover:text-white text-slate-700 transition-colors">
+            DOI ↗
+          </a>
+        </article>
+
+        <article class="pub-item bg-white rounded-2xl border border-slate-200 border-l-4 border-l-genIndigo p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-tags="first-author neuro">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-genIndigo text-white font-semibold">FIRST AUTHOR</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Oct 2025</span>
+              <span class="text-xs font-semibold text-genIndigo">Annals of Child Neurology</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-ink leading-snug">
+              Beta-Ketothiolase Deficiency: A Comprehensive Review of Genetic Variants and Pathophysiology
+            </h3>
+          </div>
+          <a href="https://doi.org/10.26815/acn.2025.00941" target="_blank" rel="noopener" class="shrink-0 font-mono text-xs px-4 py-2 rounded-xl bg-genIndigo text-white hover:bg-indigo-700 transition-colors">
+            DOI ↗
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CONFERENCES & ACADEMIC TIMELINE -->
+  <section id="timeline" class="bg-paper paper-dots py-20 sm:py-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14 reveal">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-oncoCoral font-semibold">Presentations &amp; Symposia</span>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink mt-2">
+          Academic <span class="editorial-italic text-oncoCoral font-normal">Timeline</span> (2025–2026)
+        </h2>
+      </div>
+
+      <div class="relative border-l-2 border-slate-300 ml-4 space-y-8 reveal">
+        <div class="relative pl-8">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-bioTeal ring-4 ring-paper"></span>
+          <span class="font-mono text-xs text-bioTeal font-semibold">MAR 2026 • CUPB</span>
+          <h3 class="text-lg font-bold text-ink mt-0.5">Research Fest 2K26</h3>
+          <p class="text-sm text-slate-600 mt-1">Showcased translational cancer genomics and multi-omics bioinformatics pipelines at Central University of Punjab.</p>
+        </div>
+
+        <div class="relative pl-8">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-genIndigo ring-4 ring-paper"></span>
+          <span class="font-mono text-xs text-genIndigo font-semibold">MAR 2026 • SYMPOSIUM</span>
+          <h3 class="text-lg font-bold text-ink mt-0.5">NeuroGenAI Symposium 2026</h3>
+          <p class="text-sm text-slate-600 mt-1">Exploring AI-driven variant interpretation and computational neurogenetics workflows.</p>
+        </div>
+
+        <div class="relative pl-8">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-oncoCoral ring-4 ring-paper"></span>
+          <span class="font-mono text-xs text-oncoCoral font-semibold">FEB 2026 • BFUHS FARIDKOT</span>
+          <h3 class="text-lg font-bold text-ink mt-0.5">Oncology Updates 2026</h3>
+          <p class="text-sm text-slate-600 mt-1">Clinical oncology symposium connecting translational research with breast cancer care in Punjab.</p>
+        </div>
+
+        <div class="relative pl-8">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-bioTeal ring-4 ring-paper"></span>
+          <span class="font-mono text-xs text-bioTeal font-semibold">FEB 2026 • PGIMER CHANDIGARH</span>
+          <h3 class="text-lg font-bold text-ink mt-0.5">ISHG 2026 — 50th Annual Meeting</h3>
+          <p class="text-sm text-slate-600 mt-1">Poster Presentation at the Indian Society of Human Genetics annual meeting on germline cancer variant prioritization.</p>
+        </div>
+
+        <div class="relative pl-8">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-amber-500 ring-4 ring-paper"></span>
+          <span class="font-mono text-xs text-amber-700 font-semibold">FEB 2026 • CUPB</span>
+          <h3 class="text-lg font-bold text-ink mt-0.5">International Conference on Transforming Breast Cancer Care</h3>
+          <p class="text-sm text-slate-600 mt-1">Presented germline EMT-associated genetic variations in breast cancer via WES in Malwa region patients.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <footer class="bg-midnight text-white border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid md:grid-cols-12 gap-10 items-start">
+        <div class="md:col-span-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 to-indigo-500 flex items-center justify-center font-mono font-bold text-midnight">SK</span>
+            <div>
+              <div class="text-xl font-bold">Sohit Kashyap</div>
+              <div class="font-mono text-xs text-teal-300">Ph.D. Scholar &amp; Project Associate-I (DST-PURSE GP-240)</div>
+            </div>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed max-w-lg">
+            Department of Human Genetics &amp; Molecular Medicine<br />
+            Department of Pharmaceutical Sciences &amp; Natural Products<br />
+            <span class="text-white font-semibold">Central University of Punjab, Bathinda, India</span>
+          </p>
+        </div>
+
+        <div class="md:col-span-6 flex flex-col md:items-end gap-5">
+          <div class="flex flex-wrap md:justify-end gap-3">
+            <a href="https://github.com/drsohitkashyap" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-teal-500 hover:text-midnight text-sm font-medium transition-all">GitHub</a>
+            <a href="https://scholar.google.com/citations?hl=en&user=SJ6SLCYAAAAJ" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-teal-500 hover:text-midnight text-sm font-medium transition-all">Google Scholar</a>
+            <a href="https://orcid.org/0009-0003-6689-6823" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-teal-500 hover:text-midnight text-sm font-medium transition-all">ORCID</a>
+            <a href="mailto:dr.sohitkashyap@gmail.com" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-sm font-semibold transition-all">Email</a>
+          </div>
+
+          <button id="copy-email-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-white/20 hover:border-teal-400 font-mono text-xs text-slate-200 transition-colors">
+            <svg class="w-4 h-4 text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            </svg>
+            <span id="copy-email-label">Copy dr.sohitkashyap@gmail.com</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400 font-mono">
+        <span>&copy; 2026 Sohit Kashyap. Hand-crafted scientific portfolio.</span>
+        <span>Built with inline SVG diagrams &amp; HTML5 Canvas</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE SCRIPTS -->
+  <script>
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    const canvas = document.getElementById('helix-canvas');
+    const ctx = canvas.getContext('2d');
+    let cw, ch, phase = 0;
+
+    function sizeHelix() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      cw = canvas.width = Math.max(300, rect.width - 24);
+      ch = canvas.height = Math.max(340, rect.height - 24);
+    }
+
+    function drawHelix() {
+      ctx.clearRect(0, 0, cw, ch);
+      const centerX = cw / 2;
+      const amplitude = Math.min(cw * 0.3, 96);
+      const numPairs = 22;
+      const spacing = (ch - 70) / numPairs;
+
+      for (let s = 0; s < 16; s++) {
+        const sx = ((s * 73 + phase * 8) % cw);
+        const sy = ((s * 97) % ch);
+        ctx.beginPath();
+        ctx.arc(sx, sy, 1.3, 0, Math.PI * 2);
+        ctx.fillStyle = s % 2 === 0 ? 'rgba(94, 234, 212, 0.35)' : 'rgba(129, 140, 248, 0.35)';
+        ctx.fill();
+      }
+
+      for (let i = 0; i < numPairs; i++) {
+        const y = 38 + i * spacing;
+        const angle = phase + i * 0.42;
+        const x1 = centerX + Math.sin(angle) * amplitude;
+        const x2 = centerX - Math.sin(angle) * amplitude;
+        const depth1 = (Math.cos(angle) + 1) / 2;
+        const depth2 = (1 - depth1);
+
+        ctx.beginPath();
+        ctx.moveTo(x1, y);
+        ctx.lineTo(x2, y);
+        ctx.strokeStyle = i % 3 === 0 ? 'rgba(225, 29, 72, 0.35)' : 'rgba(13, 148, 136, 0.35)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(x1, y, 3.2 + depth1 * 3.8, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(45, 212, 191, ${0.45 + depth1 * 0.55})`;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = '#14b8a6';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(x2, y, 3.2 + depth2 * 3.8, 0, Math.PI * 2);
+        ctx.fillStyle = i % 2 === 0
+          ? `rgba(244, 63, 94, ${0.45 + depth2 * 0.55})`
+          : `rgba(129, 140, 248, ${0.45 + depth2 * 0.55})`;
+        ctx.shadowColor = i % 2 === 0 ? '#e11d48' : '#4f46e5';
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+
+      phase += 0.022;
+      requestAnimationFrame(drawHelix);
+    }
+
+    window.addEventListener('resize', sizeHelix);
+
+    const stageData = {
+      1: {
+        badge: 'STAGE 01 — SAMPLES & WET-LAB',
+        meta: 'Central University of Punjab • DST-PURSE',
+        title: 'Biospecimen Processing, gDNA Extraction & Cell Culture',
+        desc: 'Processing peripheral blood and WBC pellets for high-integrity genomic DNA extraction using TRIzol and kit-based protocols, alongside functional molecular oncology assays in MCF-7, MDA-MB-231 (TNBC), and A549 cancer cell lines.'
+      },
+      2: {
+        badge: 'STAGE 02 — WHOLE-EXOME SEQUENCING',
+        meta: 'GRCh38 • Quality Control',
+        title: 'WES Read Alignment & Germline Variant Calling',
+        desc: 'Aligning paired-end whole-exome sequencing reads to the GRCh38 reference genome, executing strict depth and quality control filters, and generating standardized VCF outputs for downstream annotation.'
+      },
+      3: {
+        badge: 'STAGE 03 — VARIANT PRIORITIZATION',
+        meta: 'MAF & Panel Filtering',
+        title: 'Filtering to Curated Cancer Predisposition Panels',
+        desc: 'Narrowing candidate variants using population allele frequency thresholds, functional impact annotations, and curated oncogene/tumor suppressor gene panels.'
+      },
+      4: {
+        badge: 'STAGE 04 — IN SILICO & MD SIMULATIONS',
+        meta: 'Genoox Franklin • REVEL Scoring',
+        title: 'Clinical Classification & Structural Impact Modeling',
+        desc: 'Evaluating variant pathogenicity under ACMG/AMP guidelines (Genoox Franklin) and REVEL ensemble scoring, followed by in silico structural modeling of high-priority candidates.'
+      },
+      5: {
+        badge: 'STAGE 05 — TRANSLATIONAL INSIGHT',
+        meta: 'Precision Oncology Framework',
+        title: 'Biomarker Discovery & Precision Oncology',
+        desc: 'Translating genomic signatures, proteomic biomarkers, and nanotherapeutic candidates into actionable insights for triple-negative and HER2-positive breast cancer research.'
+      }
+    };
+
+    const nodes = document.querySelectorAll('.pipeline-node');
+    const sBadge = document.getElementById('stage-badge');
+    const sMeta = document.getElementById('stage-meta');
+    const sTitle = document.getElementById('stage-title');
+    const sDesc = document.getElementById('stage-desc');
+
+    nodes.forEach(node => {
+      node.addEventListener('click', () => {
+        nodes.forEach(n => n.classList.remove('active'));
+        node.classList.add('active');
+        const info = stageData[node.dataset.stage];
+        sBadge.textContent = info.badge;
+        sMeta.textContent = info.meta;
+        sTitle.textContent = info.title;
+        sDesc.textContent = info.desc;
+      });
+    });
+
+    const dNum = document.getElementById('donut-center-num');
+    const dLabel = document.getElementById('donut-center-label');
+    const setDonut = (num, label) => { dNum.textContent = num; dLabel.textContent = label; };
+
+    document.getElementById('donut-onco').addEventListener('mouseenter', () => setDonut('ONCO', 'Gain-of-Function'));
+    document.getElementById('legend-onco').addEventListener('mouseenter', () => setDonut('ONCO', 'Gain-of-Function'));
+    document.getElementById('donut-tsg').addEventListener('mouseenter', () => setDonut('TSG', 'Loss-of-Function'));
+    document.getElementById('legend-tsg').addEventListener('mouseenter', () => setDonut('TSG', 'Loss-of-Function'));
+    ['donut-onco', 'legend-onco', 'donut-tsg', 'legend-tsg'].forEach(id => {
+      document.getElementById(id).addEventListener('mouseleave', () => setDonut('WES', 'Gene Classes'));
+    });
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('.funnel-fill').forEach(bar => {
+            bar.style.width = bar.dataset.width;
+          });
+          const onco = document.getElementById('donut-onco');
+          const tsg = document.getElementById('donut-tsg');
+          if (onco && entry.target.contains(onco)) {
+            onco.style.strokeDashoffset = '0';
+            tsg.style.strokeDashoffset = '0';
+          }
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    function runHeroCounters() {
+      document.querySelectorAll('.counter').forEach(c => {
+        const target = +c.dataset.target;
+        const start = performance.now();
+        const dur = 1200;
+        function tick(now) {
+          const p = Math.min((now - start) / dur, 1);
+          c.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target);
+          if (p < 1) requestAnimationFrame(tick);
+          else c.textContent = target;
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const pubItems = document.querySelectorAll('.pub-item');
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const f = pill.dataset.filter;
+        filterPills.forEach(p => {
+          p.classList.remove('bg-midnight', 'text-white', 'shadow-sm');
+          p.classList.add('bg-white', 'border', 'border-slate-300', 'text-slate-700');
+        });
+        pill.classList.add('bg-midnight', 'text-white', 'shadow-sm');
+        pill.classList.remove('bg-white', 'border', 'border-slate-300', 'text-slate-700');
+
+        pubItems.forEach(item => {
+          const tags = item.dataset.tags.split(' ');
+          if (f === 'all' || tags.includes(f)) item.classList.remove('hidden-pub');
+          else item.classList.add('hidden-pub');
+        });
+      });
+    });
+
+    const copyBtn = document.getElementById('copy-email-btn');
+    const copyLabel = document.getElementById('copy-email-label');
+    copyBtn.addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = 'dr.sohitkashyap@gmail.com';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      copyLabel.textContent = 'Copied to clipboard!';
+      setTimeout(() => { copyLabel.textContent = 'Copy dr.sohitkashyap@gmail.com'; }, 2200);
+    });
+
+    window.onload = function () {
+      sizeHelix();
+      drawHelix();
+      runHeroCounters();
+    };
+  </script>
 </body>
 </html>
